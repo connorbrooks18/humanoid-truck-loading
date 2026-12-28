@@ -14,4 +14,11 @@
 - Behavior tree with failure handling
 - Dashboard for monitoring robot
 
+# Requirements
+
+- Ubuntu 26.04
+- ROS2 lyrical
+- Python 3.14
+
+
 
