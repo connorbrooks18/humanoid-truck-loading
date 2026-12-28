@@ -20,5 +20,8 @@
 - ROS2 lyrical
 - Python 3.14
 
+# Credit
+
+https://github.com/adubredu/DigitRobot.jl/tree/main/urdf
 
 
