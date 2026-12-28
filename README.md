@@ -19,6 +19,7 @@
 - Ubuntu 26.04
 - ROS2 lyrical
 - Python 3.14
+- mujoco_ros2_control
 
 # Credit
 
