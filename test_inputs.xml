@@ -1,0 +1,20 @@
+ <mujoco_inputs>
+  <raw_inputs>
+    <option integrator="implicitfast"/>
+
+    <default>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0"/>
+      </default>
+      <default class="collision">
+        <geom group="3" type="mesh"/>
+      </default>
+    </default>
+    <actuator>
+      <position name="elbow_joint_left" joint="elbow_joint_left" kp="500" dampratio="1.0" ctrlrange="-3.14 3.14" />
+    </actuator>
+  </raw_inputs>
+
+  <processed_inputs>
+  </processed_inputs>
+</mujoco_inputs>
