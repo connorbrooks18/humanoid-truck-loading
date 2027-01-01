@@ -1,0 +1,39 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz (2 MuJoCo steps per control tick at 0.0005s)
+    enforce_command_limits: false
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    effort_controller:
+      type: forward_command_controller/ForwardCommandController
+
+effort_controller:
+  ros__parameters:
+    interface_name: effort
+    joints:
+      # Left Leg
+      - left-hip-roll
+      - left-hip-yaw
+      - left-hip-pitch
+      - left-knee
+      - left-toe-A
+      - left-toe-B
+      # Left Arm
+      - left-shoulder-roll
+      - left-shoulder-pitch
+      - left-shoulder-yaw
+      - left-elbow
+      # Right Leg
+      - right-hip-roll
+      - right-hip-yaw
+      - right-hip-pitch
+      - right-knee
+      - right-toe-A
+      - right-toe-B
+      # Right Arm
+      - right-shoulder-roll
+      - right-shoulder-pitch
+      - right-shoulder-yaw
+      - right-elbow

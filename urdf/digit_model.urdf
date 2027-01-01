@@ -1,0 +1,163 @@
+<?xml version="1.0"?>
+<robot name="digit">
+  <link name="base_link"/>
+  <!-- Dummy kinematic tree to satisfy ros2_control URDF validation -->
+  <link name="left-hip-roll_link"/><joint name="left-hip-roll" type="continuous"><parent link="base_link"/><child link="left-hip-roll_link"/></joint>
+  <link name="left-hip-yaw_link"/><joint name="left-hip-yaw" type="continuous"><parent link="base_link"/><child link="left-hip-yaw_link"/></joint>
+  <link name="left-hip-pitch_link"/><joint name="left-hip-pitch" type="continuous"><parent link="base_link"/><child link="left-hip-pitch_link"/></joint>
+  <link name="left-knee_link"/><joint name="left-knee" type="continuous"><parent link="base_link"/><child link="left-knee_link"/></joint>
+  <link name="left-toe-A_link"/><joint name="left-toe-A" type="continuous"><parent link="base_link"/><child link="left-toe-A_link"/></joint>
+  <link name="left-toe-B_link"/><joint name="left-toe-B" type="continuous"><parent link="base_link"/><child link="left-toe-B_link"/></joint>
+
+  <link name="left-shoulder-roll_link"/><joint name="left-shoulder-roll" type="continuous"><parent link="base_link"/><child link="left-shoulder-roll_link"/></joint>
+  <link name="left-shoulder-pitch_link"/><joint name="left-shoulder-pitch" type="continuous"><parent link="base_link"/><child link="left-shoulder-pitch_link"/></joint>
+  <link name="left-shoulder-yaw_link"/><joint name="left-shoulder-yaw" type="continuous"><parent link="base_link"/><child link="left-shoulder-yaw_link"/></joint>
+  <link name="left-elbow_link"/><joint name="left-elbow" type="continuous"><parent link="base_link"/><child link="left-elbow_link"/></joint>
+
+  <link name="right-hip-roll_link"/><joint name="right-hip-roll" type="continuous"><parent link="base_link"/><child link="right-hip-roll_link"/></joint>
+  <link name="right-hip-yaw_link"/><joint name="right-hip-yaw" type="continuous"><parent link="base_link"/><child link="right-hip-yaw_link"/></joint>
+  <link name="right-hip-pitch_link"/><joint name="right-hip-pitch" type="continuous"><parent link="base_link"/><child link="right-hip-pitch_link"/></joint>
+  <link name="right-knee_link"/><joint name="right-knee" type="continuous"><parent link="base_link"/><child link="right-knee_link"/></joint>
+  <link name="right-toe-A_link"/><joint name="right-toe-A" type="continuous"><parent link="base_link"/><child link="right-toe-A_link"/></joint>
+  <link name="right-toe-B_link"/><joint name="right-toe-B" type="continuous"><parent link="base_link"/><child link="right-toe-B_link"/></joint>
+
+  <link name="right-shoulder-roll_link"/><joint name="right-shoulder-roll" type="continuous"><parent link="base_link"/><child link="right-shoulder-roll_link"/></joint>
+  <link name="right-shoulder-pitch_link"/><joint name="right-shoulder-pitch" type="continuous"><parent link="base_link"/><child link="right-shoulder-pitch_link"/></joint>
+  <link name="right-shoulder-yaw_link"/><joint name="right-shoulder-yaw" type="continuous"><parent link="base_link"/><child link="right-shoulder-yaw_link"/></joint>
+  <link name="right-elbow_link"/><joint name="right-elbow" type="continuous"><parent link="base_link"/><child link="right-elbow_link"/></joint>
+
+  <ros2_control name="MujocoSystem" type="system">
+    <hardware>
+      <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+      <param name="mujoco_model">/home/connor/humanoid-truck-loading/xml/digit-v3.xml</param>
+    </hardware>
+
+    <!-- Left Leg -->
+    <joint name="left-hip-roll">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-hip-yaw">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-hip-pitch">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-knee">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-toe-A">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-toe-B">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <!-- Left Arm -->
+    <joint name="left-shoulder-roll">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-shoulder-pitch">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-shoulder-yaw">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="left-elbow">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <!-- Right Leg -->
+    <joint name="right-hip-roll">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-hip-yaw">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-hip-pitch">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-knee">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-toe-A">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-toe-B">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <!-- Right Arm -->
+    <joint name="right-shoulder-roll">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-shoulder-pitch">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-shoulder-yaw">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="right-elbow">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </ros2_control>
+</robot>
