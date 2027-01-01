@@ -23,6 +23,5 @@
 
 # Credit
 
-https://github.com/adubredu/DigitRobot.jl/tree/main/urdf
-
+ https://github.com/MindSpaceInc/Digit-MuJoCo-ROS2
 
