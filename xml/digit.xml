@@ -69,8 +69,6 @@
 
        </asset>
 
-       <option collision="all" timestep="0.001" tolerance="1e-20" solver="Newton" integrator="RK4"
-              gravity="0 0 -9.806" iterations="50" cone="elliptic" />
 
        <worldbody>
               <light directional="true" diffuse=".8 .8 .8" pos="0 0 10" dir="0 0 -10" />
