@@ -23,5 +23,4 @@
 
 # Credit
 
- https://github.com/MindSpaceInc/Digit-MuJoCo-ROS2
-
+ https://github.com/jeh15/digit_assets
