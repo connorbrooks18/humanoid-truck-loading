@@ -26,6 +26,20 @@
   <link name="right-shoulder-yaw_link"/><joint name="right-shoulder-yaw" type="continuous"><parent link="base_link"/><child link="right-shoulder-yaw_link"/></joint>
   <link name="right-elbow_link"/><joint name="right-elbow" type="continuous"><parent link="base_link"/><child link="right-elbow_link"/></joint>
 
+
+  <!-- Passive joints -->
+  <link name="left-shin_link"/><joint name="left-shin" type="continuous"><parent link="base_link"/><child link="left-shin_link"/></joint>
+  <link name="left-tarsus_link"/><joint name="left-tarsus" type="continuous"><parent link="base_link"/><child link="left-tarsus_link"/></joint>
+  <link name="left-heel-spring_link"/><joint name="left-heel-spring" type="continuous"><parent link="base_link"/><child link="left-heel-spring_link"/></joint>
+  <link name="left-toe-pitch_link"/><joint name="left-toe-pitch" type="continuous"><parent link="base_link"/><child link="left-toe-pitch_link"/></joint>
+  <link name="left-toe-roll_link"/><joint name="left-toe-roll" type="continuous"><parent link="base_link"/><child link="left-toe-roll_link"/></joint>
+
+  <link name="right-shin_link"/><joint name="right-shin" type="continuous"><parent link="base_link"/><child link="right-shin_link"/></joint>
+  <link name="right-tarsus_link"/><joint name="right-tarsus" type="continuous"><parent link="base_link"/><child link="right-tarsus_link"/></joint>
+  <link name="right-heel-spring_link"/><joint name="right-heel-spring" type="continuous"><parent link="base_link"/><child link="right-heel-spring_link"/></joint>
+  <link name="right-toe-pitch_link"/><joint name="right-toe-pitch" type="continuous"><parent link="base_link"/><child link="right-toe-pitch_link"/></joint>
+  <link name="right-toe-roll_link"/><joint name="right-toe-roll" type="continuous"><parent link="base_link"/><child link="right-toe-roll_link"/></joint>
+
   <ros2_control name="MujocoSystem" type="system">
     <hardware>
       <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
@@ -159,5 +173,33 @@
       <state_interface name="velocity"/>
       <state_interface name="effort"/>
     </joint>
+
+	<joint name="left-shin"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="left-tarsus"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="left-heel-spring"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="left-toe-pitch"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="left-toe-roll"><state_interface name="position"/><state_interface name="velocity"/></joint>
+
+	<joint name="right-shin"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="right-tarsus"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="right-heel-spring"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="right-toe-pitch"><state_interface name="position"/><state_interface name="velocity"/></joint>
+	<joint name="right-toe-roll"><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <sensor name="imu_sensor">
+      <param name="mujoco_type">imu</param>
+      <param name="mujoco_sensor_name">imu_sensor</param>
+  	  <state_interface name="orientation.x"/>
+	  <state_interface name="orientation.y"/>
+      <state_interface name="orientation.z"/>
+      <state_interface name="orientation.w"/>
+      <state_interface name="angular_velocity.x"/>
+      <state_interface name="angular_velocity.y"/>
+      <state_interface name="angular_velocity.z"/>
+      <state_interface name="linear_acceleration.x"/>
+      <state_interface name="linear_acceleration.y"/>
+      <state_interface name="linear_acceleration.z"/>
+    </sensor>
+
+
   </ros2_control>
 </robot>

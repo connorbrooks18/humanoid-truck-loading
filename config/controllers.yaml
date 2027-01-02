@@ -3,6 +3,9 @@ controller_manager:
     update_rate: 1000  # Hz (2 MuJoCo steps per control tick at 0.0005s)
     enforce_command_limits: false
 
+    imu_sensor_broadcaster:
+      type: imu_sensor_broadcaster/IMUSensorBroadcaster
+
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
@@ -37,3 +40,9 @@ effort_controller:
       - right-shoulder-pitch
       - right-shoulder-yaw
       - right-elbow
+
+imu_sensor_broadcaster:
+  ros__parameters:
+    sensor_name: imu_sensor
+    frame_id: base_link
+

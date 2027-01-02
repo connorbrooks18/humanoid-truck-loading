@@ -17,7 +17,7 @@ def generate_launch_description():
         output='both',
         parameters=[
             {'robot_description': robot_description},
-            #{'use_sim_time': True},
+            {'use_sim_time': True},
         ],
     )
 
@@ -26,7 +26,7 @@ def generate_launch_description():
         executable='ros2_control_node',
         output='both',
         parameters=[
-            #{'use_sim_time': True},
+            {'use_sim_time': True},
             controllers_yaml,
         ],
         remappings=[('~/robot_description', '/robot_description')],
@@ -46,9 +46,16 @@ def generate_launch_description():
         output='screen',
     )
 
+    imu_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['imu_sensor_broadcaster', '--param-file', controllers_yaml],
+    )
+
     return LaunchDescription([
         robot_state_publisher,
         control_node,
         joint_state_broadcaster_spawner,
         effort_controller_spawner,
+        imu_spawner,
     ])
