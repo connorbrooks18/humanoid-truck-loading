@@ -17,32 +17,31 @@ effort_controller:
     interface_name: effort
     joints:
       # Left Leg
-      - left-hip-roll
-      - left-hip-yaw
-      - left-hip-pitch
-      - left-knee
-      - left-toe-A
-      - left-toe-B
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_hip_pitch_joint
+      - left_knee_joint
+      - left_toe_A_joint
+      - left_toe_B_joint
       # Left Arm
-      - left-shoulder-roll
-      - left-shoulder-pitch
-      - left-shoulder-yaw
-      - left-elbow
+      - left_shoulder_roll_joint
+      - left_shoulder_pitch_joint
+      - shoulder_yaw_joint_left
+      - left_elbow_joint
       # Right Leg
-      - right-hip-roll
-      - right-hip-yaw
-      - right-hip-pitch
-      - right-knee
-      - right-toe-A
-      - right-toe-B
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_hip_pitch_joint
+      - right_knee_joint
+      - right_toe_A_joint
+      - right_toe_B_joint
       # Right Arm
-      - right-shoulder-roll
-      - right-shoulder-pitch
-      - right-shoulder-yaw
-      - right-elbow
+      - right_shoulder_roll_joint
+      - right_shoulder_pitch_joint
+      - shoulder_yaw_joint_right
+      - right_elbow_joint
 
 imu_sensor_broadcaster:
   ros__parameters:
     sensor_name: imu_sensor
     frame_id: base_link
-
